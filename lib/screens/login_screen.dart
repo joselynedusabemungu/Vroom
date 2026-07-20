@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'signup_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -30,31 +31,32 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 SizedBox(height: 16),
 
-                Text('Login',
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                textAlign: TextAlign.center,
+                Text(
+                  'Login',
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  textAlign: TextAlign.center,
                 ),
 
                 SizedBox(height: 16),
 
                 TextFormField(
-                controller: _emailController,
-                decoration: InputDecoration(
-                prefixIcon: Icon(Icons.email_outlined),
-                labelText: 'Email',
-                border: OutlineInputBorder()
-                ),
+                  controller: _emailController,
+                  decoration: InputDecoration(
+                    prefixIcon: Icon(Icons.email_outlined),
+                    labelText: 'Email',
+                    border: OutlineInputBorder(),
+                  ),
 
-                validator: (value) {
-                  if(value == null || value.isEmpty) {
-                    return 'Enter your email';
-                  }
-                  if(!value.contains('@')) {
-                    return 'Enter a valid email';
-                  }
-                  return null;
-                },
-                keyboardType: TextInputType.emailAddress,
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return 'Enter your email';
+                    }
+                    if (!value.contains('@')) {
+                      return 'Enter a valid email';
+                    }
+                    return null;
+                  },
+                  keyboardType: TextInputType.emailAddress,
                 ),
 
                 SizedBox(height: 16),
@@ -67,14 +69,19 @@ class _LoginScreenState extends State<LoginScreen> {
                     border: OutlineInputBorder(),
                     suffixIcon: IconButton(
                       onPressed: () {
-                      setState(() {
-                      _hidePassword = !_hidePassword;
-                     });
+                        setState(() {
+                          _hidePassword = !_hidePassword;
+                        });
                       },
-                    icon: Icon(_hidePassword ? Icons.visibility_outlined : Icons.visibility_off_outlined))
-                   ),
-                  validator: (value){
-                    if(value == null || value.isEmpty){
+                      icon: Icon(
+                        _hidePassword
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                      ),
+                    ),
+                  ),
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
                       return 'Enter your password';
                     }
                     return null;
@@ -84,11 +91,9 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 SizedBox(height: 24),
 
-
-
                 ElevatedButton(
-                  onPressed: (){
-                    if(_loginFormKey.currentState!.validate()){
+                  onPressed: () {
+                    if (_loginFormKey.currentState!.validate()) {
                       //Perform login & navigate to home screen
                     }
                   },
@@ -96,16 +101,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     backgroundColor: Colors.deepPurple,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
-                    )
+                    ),
                   ),
 
-                  child: Text("Login",
-                  style:TextStyle(color: Colors.white)),
-
-
-
-
-
+                  child: Text("Login", style: TextStyle(color: Colors.white)),
                 ),
                 SizedBox(height: 16),
 
@@ -114,10 +113,19 @@ class _LoginScreenState extends State<LoginScreen> {
                   children: [
                     Text("Not yet Registered"),
 
-                    TextButton(onPressed: (){}, child: Text("Sign Up"))
+                    TextButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const SignupScreen(),
+                          ),
+                        );
+                      },
+                      child: Text("Sign Up"),
+                    ),
                   ],
-
-                )
+                ),
               ],
             ),
           ),

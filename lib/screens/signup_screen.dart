@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'login_screen.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -106,7 +107,44 @@ class _SignupScreenState extends State<SignupScreen> {
                     return null;
                   },
                 ),
+
                 SizedBox(height: 16),
+
+                ElevatedButton(
+                  onPressed: () {
+                    if (_signupFormKey.currentState!.validate()) {}
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.deepPurple,
+                    minimumSize: const Size(300, 50),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+
+                  child: Text("Sign Up", style: TextStyle(color: Colors.white)),
+                ),
+
+                SizedBox(height: 16),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text("Already have an account?"),
+
+                    TextButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const LoginScreen(),
+                          ),
+                        );
+                      },
+                      child: Text("Login"),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
