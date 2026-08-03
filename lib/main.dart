@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:vroom/screens/signup_screen.dart';
-import 'package:vroom/screens/login_screen.dart';
+//import 'package:vroom/screens/home_screen.dart';
+//import 'package:vroom/screens/login_screen.dart';
+import 'package:vroom/screens/home_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -10,16 +11,10 @@ class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context){
     return MaterialApp(
-      title: 'Vroom',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(fontFamily:'Lora1'),
-      initialRoute: '/',
-      routes: {
-        '/': (context) => const SignupScreen(),
-        '/login': (context) => const LoginScreen(),
-      },
+      home: HomeScreen(),
+      theme : ThemeData(fontFamily: 'google-sans'),
     );
   }
 }
