@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Vroom',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(primarySwatch: Colors.deepPurple),
+      theme: ThemeData(fontFamily:'Lora1'),
       initialRoute: '/',
       routes: {
         '/': (context) => const SignupScreen(),

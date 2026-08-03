@@ -110,6 +110,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
                 SizedBox(height: 16),
 
+
                 ElevatedButton(
                   onPressed: () {
                     if (_signupFormKey.currentState!.validate()) {}
@@ -122,7 +123,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                   ),
 
-                  child: Text("Sign Up", style: TextStyle(color: Colors.white)),
+                  child: Text("Sign Up", style: TextStyle(color: Colors.white, fontFamily: 'lora')),
                 ),
 
                 SizedBox(height: 16),

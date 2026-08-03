@@ -15,10 +15,10 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _hidePassword = true;
-
+ 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return Scaffold(//holds the widgets in place
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.all(24),
@@ -94,7 +94,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 ElevatedButton(
                   onPressed: () {
                     if (_loginFormKey.currentState!.validate()) {
-                      //Perform login & navigate to home screen
                     }
                   },
                   style: ElevatedButton.styleFrom(
@@ -104,7 +103,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
 
-                  child: Text("Login", style: TextStyle(color: Colors.white)),
+                  child: Text("Login", style: TextStyle(color: const Color.fromARGB(255, 255, 255, 255))),
                 ),
                 SizedBox(height: 16),
 
@@ -132,5 +131,11 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
       ),
     );
+  }
+@override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
   }
 }
